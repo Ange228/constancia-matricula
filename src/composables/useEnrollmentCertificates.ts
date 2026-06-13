@@ -24,7 +24,7 @@ export function useEnrollmentCertificates() {
     searchType.value === 'cui' ? 'CUI' : 'Correo institucional',
   )
   const endpointUrl = computed(() => {
-    const url = new URL(ENROLLMENT_CERTIFICATE_ENDPOINT)
+    const url = new URL(ENROLLMENT_CERTIFICATE_ENDPOINT, window.location.origin)
     url.searchParams.set(searchType.value, searchValue.value.trim())
 
     return url.toString()
@@ -64,7 +64,7 @@ export function useEnrollmentCertificates() {
       certificates.value = data.results
 
       if (data.results.length === 0) {
-        error.value = 'No se encontraron matrículas para la búsqueda ingresada.'
+        error.value = 'No se encontraron matriculas para la busqueda ingresada.'
       }
     } catch (caughtError) {
       certificates.value = []
@@ -98,3 +98,4 @@ export function useEnrollmentCertificates() {
     totalCredits,
   }
 }
+

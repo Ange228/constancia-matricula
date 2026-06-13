@@ -1,1 +1,3 @@
+/api/enrollment-certificate /.netlify/functions/enrollment-certificate 200
+/api/enrollment-certificate/ /.netlify/functions/enrollment-certificate 200
 /* /index.html 200

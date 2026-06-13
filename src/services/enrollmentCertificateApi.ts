@@ -3,8 +3,7 @@ import type {
   SearchType,
 } from '@/types/enrollmentCertificate'
 
-const API_BASE_URL = 'https://sisacad-enrollments-backend.vercel.app/restful'
-export const ENROLLMENT_CERTIFICATE_ENDPOINT = `${API_BASE_URL}/enrollment-certificate/`
+export const ENROLLMENT_CERTIFICATE_ENDPOINT = '/api/enrollment-certificate'
 
 export class EnrollmentCertificateApiError extends Error {
   constructor(message: string) {
@@ -23,7 +22,7 @@ export async function getEnrollmentCertificates(
     throw new EnrollmentCertificateApiError('Ingresa un CUI o correo para buscar.')
   }
 
-  const url = new URL(ENROLLMENT_CERTIFICATE_ENDPOINT)
+  const url = new URL(ENROLLMENT_CERTIFICATE_ENDPOINT, window.location.origin)
   url.searchParams.set(searchType, queryValue)
 
   const response = await fetch(url)

@@ -1,6 +1,17 @@
 [build]
   command = "npm run build"
   publish = "dist"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/enrollment-certificate"
+  to = "/.netlify/functions/enrollment-certificate"
+  status = 200
+
+[[redirects]]
+  from = "/api/enrollment-certificate/"
+  to = "/.netlify/functions/enrollment-certificate"
+  status = 200
 
 [[redirects]]
   from = "/*"
